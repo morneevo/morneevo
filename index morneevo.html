@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مورنيفو | MORNEEVO – Specialty Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1A5C38;--green-dark:#0F3D25;--green-mid:#236844;--green-light:#2E8054;
+  --gold:#C9A84C;--cream:#F5F0E8;--white:#FDFCFA;
+  --text-on-green:#E8F5EE;--text-muted:#A8C5B4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--white);color:#1A1A1A;overflow-x:hidden}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(15,61,37,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  height:68px;padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-ring{
+  width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;
+}
+.nav-name{color:#fff;font-size:1.1rem;font-weight:700;letter-spacing:.03em}
+.nav-name em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:var(--text-on-green);font-size:.88rem;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--green-dark);padding:8px 20px;border-radius:6px;font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:.2s;font-family:'Cairo',sans-serif}
+.nav-cta:hover{background:#e0bc60}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{display:block;width:24px;height:2px;background:#fff;border-radius:2px}
+
+.hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,var(--green-dark) 0%,var(--green) 55%,var(--green-mid) 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:100px 6% 60px;text-align:center;
+}
+.hero-waves{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:.05}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.hero-badge{
+  display:inline-block;border:1px solid rgba(201,168,76,.5);
+  color:var(--gold);font-size:.8rem;letter-spacing:.1em;
+  padding:6px 18px;border-radius:20px;margin-bottom:28px;
+}
+.hero-ring{
+  width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);
+  margin:0 auto 22px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--gold);font-weight:700;
+}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:10px;letter-spacing:.04em}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:clamp(.9rem,1.8vw,1.15rem);color:var(--text-on-green);font-weight:300;margin-bottom:14px;letter-spacing:.05em}
+.hero-desc{font-size:clamp(.95rem,1.8vw,1.15rem);color:rgba(255,255,255,.82);line-height:1.8;margin-bottom:38px;max-width:580px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-g{background:var(--gold);color:var(--green-dark);padding:13px 32px;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;transition:.2s;font-family:'Cairo',sans-serif}
+.btn-g:hover{background:#e0bc60;transform:translateY(-1px)}
+.btn-o{border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:13px 32px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;transition:.2s;font-family:'Cairo',sans-serif}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+
+section{padding:80px 6%}
+.sec-label{font-size:.75rem;letter-spacing:.15em;color:var(--green);font-weight:600;display:block;margin-bottom:10px}
+.sec-title{font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:800;color:#0F3D25;line-height:1.2;margin-bottom:16px}
+.sec-title em{color:var(--green);font-style:normal}
+.divider{width:46px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:30px}
+.divider.c{margin:0 auto 30px}
+
+.about{background:var(--white)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;max-width:1100px;margin:0 auto}
+.about-text p{font-size:1rem;color:#3A3A3A;line-height:1.9;margin-bottom:18px}
+.about-text strong{color:var(--green);font-weight:700}
+.data-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.data-box{background:#f4f0e8;border-radius:10px;padding:16px 18px;border-right:3px solid var(--green)}
+.data-box .lbl{font-size:.73rem;color:#888;margin-bottom:4px;font-weight:600}
+.data-box .val{font-size:.92rem;color:var(--green-dark);font-weight:700;direction:ltr;text-align:right}
+.side-card{background:var(--green-dark);color:#fff;border-radius:16px;padding:36px 32px}
+.side-card h3{font-size:1.2rem;color:var(--gold);margin-bottom:20px;font-weight:700}
+.side-card ul{list-style:none}
+.side-card li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.92rem;color:var(--text-on-green);display:flex;align-items:center;gap:12px}
+.side-card li:last-child{border-bottom:none}
+.side-card li::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+.services{background:var(--cream)}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:0 auto}
+.srv-card{background:#fff;border-radius:14px;padding:30px 26px;border:1px solid #e8e0d0;border-top:3px solid var(--green);transition:.3s}
+.srv-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,92,56,.1)}
+.srv-icon{width:46px;height:46px;background:rgba(26,92,56,.08);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.3rem}
+.srv-card h3{font-size:1rem;font-weight:700;color:var(--green-dark);margin-bottom:10px}
+.srv-card p{font-size:.88rem;color:#666;line-height:1.7}
+
+.ops{background:var(--green-dark);color:#fff}
+.ops .sec-title{color:#fff}
+.ops .sec-title em{color:var(--gold)}
+.ops-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.ops-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:20px 16px;text-align:center;transition:.2s}
+.ops-item:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+.ops-item .ico{font-size:1.5rem;margin-bottom:8px}
+.ops-item span{font-size:.86rem;color:var(--text-on-green);font-weight:500}
+
+.products{background:var(--white)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:1000px;margin:0 auto}
+.prod-card{border-radius:16px;overflow:hidden;border:1px solid #e8e0d0}
+.prod-hd{padding:24px;color:#fff}
+.prod-hd.br{background:linear-gradient(135deg,#2d5a27,#4a8a3e)}
+.prod-hd.co{background:linear-gradient(135deg,#4a2d6b,#7a4fa0)}
+.prod-hd.et{background:linear-gradient(135deg,#5a2a1a,#8B4513)}
+.prod-hd .country{font-size:.74rem;letter-spacing:.08em;opacity:.8;margin-bottom:4px}
+.prod-hd .region{font-size:1.15rem;font-weight:800;margin-bottom:12px}
+.prod-hd .price{display:inline-block;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:20px;font-size:.84rem;font-weight:700}
+.prod-bd{padding:20px}
+.prod-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0ece4;font-size:.87rem}
+.prod-row:last-of-type{border-bottom:none}
+.prod-row .k{color:#888;font-weight:500}
+.prod-row .v{color:var(--green-dark);font-weight:700}
+.prod-notes{margin-top:14px;background:var(--cream);border-radius:8px;padding:12px 14px;font-size:.84rem;color:#555;line-height:1.6}
+.prod-notes strong{color:var(--green);display:block;margin-bottom:3px}
+
+.phil{background:var(--cream)}
+.phil-inner{max-width:880px;margin:0 auto;text-align:center}
+.phil-inner p{font-size:1rem;color:#444;line-height:1.9;margin-bottom:16px}
+.phil-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.phil-c{background:#fff;border-radius:12px;padding:26px 20px;border-bottom:3px solid var(--green);text-align:center}
+.phil-c .en{font-size:.82rem;color:var(--green);font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+.phil-c .ar{font-size:.92rem;color:var(--green-dark);font-weight:600;line-height:1.6}
+.phil-pills{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.pill{background:var(--green-dark);color:#fff;padding:9px 20px;border-radius:20px;font-size:.86rem;font-weight:600}
+
+.contact{background:linear-gradient(160deg,var(--green-dark) 0%,var(--green) 100%);color:#fff}
+.contact .sec-title{color:#fff}
+.contact .sec-title em{color:var(--gold)}
+.contact-inner{max-width:880px;margin:0 auto}
+.ct-intro{font-size:1.05rem;color:var(--text-on-green);text-align:center;margin-bottom:44px;line-height:1.8;font-weight:300}
+.ct-intro strong{color:var(--gold);font-weight:700}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:28px}
+.ct-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:26px 22px;text-align:center;transition:.2s}
+.ct-card:hover{background:rgba(255,255,255,.12);border-color:var(--gold)}
+.ct-card .ico{font-size:1.7rem;margin-bottom:10px}
+.ct-card .role{font-size:.76rem;letter-spacing:.08em;color:var(--text-muted);margin-bottom:6px;font-weight:600}
+.ct-card .val{font-size:1rem;font-weight:700;color:#fff}
+.ct-card a{color:#fff;text-decoration:none;transition:.2s}
+.ct-card a:hover{color:var(--gold)}
+.ct-note{text-align:center;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.28);border-radius:10px;padding:18px 22px;font-size:.88rem;color:var(--text-on-green);line-height:1.8}
+.ct-note strong{color:var(--gold)}
+
+footer{background:var(--green-dark);border-top:1px solid rgba(201,168,76,.2);padding:30px 6%;text-align:center}
+.ft-brand{font-size:.98rem;font-weight:700;color:var(--gold);margin-bottom:6px}
+footer p{font-size:.8rem;color:var(--text-muted)}
+.ft-row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ft-row span{font-size:.76rem;color:rgba(255,255,255,.45)}
+.ft-row span b{color:rgba(255,255,255,.75);font-weight:600}
+
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:flex}
+  nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:var(--green-dark);padding:16px 6%;border-bottom:1px solid rgba(201,168,76,.2)}
+  nav.open .nav-links li a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);display:block}
+  nav.open .nav-cta{display:block;margin:12px 0;text-align:center}
+  .about-wrap{grid-template-columns:1fr}
+  .data-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-brand">
+    <div class="nav-ring">M</div>
+    <span class="nav-name">مورنيفو <em>MORNEEVO</em></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#products">محاصيل البن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">تواصل معنا</a>
+  <button class="nav-toggle" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-waves" viewBox="0 0 1440 800" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 400C240 350 480 450 720 400C960 350 1200 450 1440 400V800H0Z" fill="white"/>
+    <path d="M0 300C360 250 720 350 1080 300C1260 275 1350 250 1440 280V600H0Z" fill="white"/>
+  </svg>
+  <div class="hero-content">
+    <span class="hero-badge">Specialty Coffee Crafted for Smart Partnerships</span>
+    <div class="hero-ring">M</div>
+    <h1>مورنيفو<br><em>MORNEEVO</em></h1>
+    <p class="hero-sub">قهوة تبدأ بخبرة التحميص وتكتمل بإتقان التنفيذ</p>
+    <p class="hero-desc">شركة متخصصة في القهوة المختصة، تقدم حلولاً متكاملة تشمل تحميص القهوة، تشغيل الكافيهات، إدارة منافذ القهوة، وتشغيل أركان الضيافة في مختلف البيئات التشغيلية.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-g">خدماتنا</a>
+      <a href="#contact" class="btn-o">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-wrap">
+    <div class="about-text">
+      <span class="sec-label">من نحن</span>
+      <h2 class="sec-title">شركة <em>متخصصة</em> في القهوة المختصة</h2>
+      <div class="divider"></div>
+      <p><strong>مورنيفو (MORNEEVO)</strong> شركة سعودية متخصصة في القهوة المختصة، تقدم حلولاً تشغيلية متكاملة تشمل تحميص القهوة، تشغيل الكافيهات، إدارة منافذ القهوة، وتشغيل أركان الضيافة في مختلف البيئات التشغيلية.</p>
+      <p>نعتمد نموذجاً تشغيلياً احترافياً يجمع بين <strong>جودة القهوة المختصة وكفاءة الأداء</strong>، بما يضمن ثبات مستوى المشروبات وسرعة الخدمة حتى في أوقات الذروة وفي البيئات ذات الطلب المرتفع.</p>
+      <p>في مورنيفو لا نراهن على الوفرة، بل على <strong>دقة الاختيار</strong>. نعتمد على محاصيل مختارة من مزارع محددة ونحمصها بعناية — ليكون تركيزنا المشترك على جودة الكوب لا حسابات الكمية.</p>
+      <div class="data-row">
+        <div class="data-box"><div class="lbl">السجل التجاري</div><div class="val">7053212895</div></div>
+        <div class="data-box"><div class="lbl">الرقم الضريبي</div><div class="val">3145529467800003</div></div>
+      </div>
+    </div>
+    <div class="side-card">
+      <h3>نموذج العمل المتكامل</h3>
+      <ul>
+        <li>تحميص القهوة وفق معايير القهوة المختصة</li>
+        <li>تطوير قوائم مشروبات مناسبة للتشغيل</li>
+        <li>تجهيز الموقع بالمعدات اللازمة</li>
+        <li>إدارة فريق التشغيل</li>
+        <li>متابعة جودة المنتج واستقرار الخدمة</li>
+        <li>تطوير تجربة ضيافة متكاملة</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div style="text-align:center;margin-bottom:44px">
+    <span class="sec-label">خدماتنا</span>
+    <h2 class="sec-title">حلول متكاملة لكل <em>بيئة تشغيلية</em></h2>
+    <div class="divider c"></div>
+    <p style="max-width:580px;margin:0 auto;color:#555;font-size:.98rem;line-height:1.8">تقدم MORNEEVO مجموعة متكاملة من خدمات القهوة المختصة تناسب مختلف القطاعات والبيئات التشغيلية.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card">
+      <div class="srv-icon">☕</div>
+      <h3>تشغيل وإدارة الكافيهات</h3>
+      <p>إدارة احترافية متكاملة للكافيهات بما يضمن جودة المشروبات وكفاءة التشغيل اليومي.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🚗</div>
+      <h3>إدارة نقاط Drive Thru</h3>
+      <p>تشغيل وإدارة نقاط الخدمة السريعة بكفاءة عالية وسرعة في التنفيذ.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🏕️</div>
+      <h3>أركان القهوة في الفعاليات</h3>
+      <p>تشغيل أركان القهوة في الفعاليات والمواسم الكبرى بتجربة ضيافة متكاملة.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">⚙️</div>
+      <h3>تجهيز مواقع القهوة</h3>
+      <p>توفير كافة المعدات والأدوات اللازمة لتشغيل مواقع القهوة باحترافية.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">📋</div>
+      <h3>أنظمة التشغيل القياسية</h3>
+      <p>تطوير وتطبيق أنظمة تشغيل قياسية تضمن استقرار الجودة وكفاءة الأداء.</p>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🌿</div>
+      <h3>تحميص القهوة المختصة</h3>
+      <p>تحميص محاصيل القهوة المختارة وفق معايير القهوة المختصة العالمية لضمان أفضل تجربة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section class="ops">
+  <div style="text-align:center;margin-bottom:38px">
+    <span class="sec-label" style="color:var(--text-muted)">مجالات التشغيل</span>
+    <h2 class="sec-title">نخدم <em>جميع القطاعات</em></h2>
+    <div class="divider c"></div>
+  </div>
+  <div class="ops-grid">
+    <div class="ops-item"><div class="ico">🏪</div><span>الكافيهات</span></div>
+    <div class="ops-item"><div class="ico">🚗</div><span>الدرايف ثرو</span></div>
+    <div class="ops-item"><div class="ico">🏬</div><span>المراكز التجارية</span></div>
+    <div class="ops-item"><div class="ico">🏨</div><span>الفنادق</span></div>
+    <div class="ops-item"><div class="ico">🏢</div><span>الشركات</span></div>
+    <div class="ops-item"><div class="ico">🎪</div><span>المعارض والفعاليات</span></div>
+    <div class="ops-item"><div class="ico">🕌</div><span>المواسم الكبرى</span></div>
+    <div class="ops-item"><div class="ico">🌟</div><span>المشاريع الجديدة</span></div>
+    <div class="ops-item"><div class="ico">☕</div><span>مواقع الضيافة</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div style="text-align:center;margin-bottom:44px">
+    <span class="sec-label">محاصيل البن</span>
+    <h2 class="sec-title">قهوة مختصة من <em>أفضل المزارع</em></h2>
+    <div class="divider c"></div>
+    <p style="max-width:580px;margin:0 auto;color:#555;font-size:.98rem;line-height:1.8">محاصيل مختارة بعناية من مزارع محددة حول العالم. سعر ثابت لأي كمية — اشترِ حسب حاجتك لا حسب الخصم.</p>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-hd br">
+        <div class="country">🇧🇷 البرازيل</div>
+        <div class="region">موجيانا – Mogiana</div>
+        <span class="price">79 ريال / كجم</span>
+      </div>
+      <div class="prod-bd">
+        <div class="prod-row"><span class="k">السلالة</span><span class="v">بروبون</span></div>
+        <div class="prod-row"><span class="k">المعالجة</span><span class="v">مجففة</span></div>
+        <div class="prod-row"><span class="k">الارتفاع</span><span class="v">1100 م</span></div>
+        <div class="prod-notes"><strong>الإيحاء</strong>شوكولاتة داكنة | كراميل | مسكرات محمصة</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-hd co">
+        <div class="country">🇨🇴 كولمبيا</div>
+        <div class="region">ويلا – Huila</div>
+        <span class="price">81 ريال / كجم</span>
+      </div>
+      <div class="prod-bd">
+        <div class="prod-row"><span class="k">السلالة</span><span class="v">كاتورا</span></div>
+        <div class="prod-row"><span class="k">المعالجة</span><span class="v">مغسولة</span></div>
+        <div class="prod-row"><span class="k">الارتفاع</span><span class="v">2000 م</span></div>
+        <div class="prod-notes"><strong>الإيحاء</strong>برقوق | قشر برتقال | شوكولاتة بالحليب</div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-hd et">
+        <div class="country">🇪🇹 إثيوبيا</div>
+        <div class="region">تيلو – Tilo</div>
+        <span class="price">86 ريال / كجم</span>
+      </div>
+      <div class="prod-bd">
+        <div class="prod-row"><span class="k">السلالة</span><span class="v">هيرلوم</span></div>
+        <div class="prod-row"><span class="k">المعالجة</span><span class="v">مجففة</span></div>
+        <div class="prod-row"><span class="k">الارتفاع</span><span class="v">1900 م</span></div>
+        <div class="prod-notes"><strong>الإيحاء</strong>فواكه حمراء | سكر بني | شوكولاتة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="phil">
+  <div class="phil-inner">
+    <span class="sec-label" style="display:block;text-align:center">فلسفتنا ومعاييرنا</span>
+    <h2 class="sec-title" style="text-align:center">نلتزم بمعايير <em>واضحة</em> في كل ما نقدمه</h2>
+    <div class="divider c"></div>
+    <p>في MORNEEVO لا نراهن على الوفرة، بل على دقة الاختيار. نعتمد على محاصيل مختارة من مزارع محددة ونحمصها بعناية ليكون تركيزنا المشترك على جودة الكوب لا على حسابات الكمية.</p>
+    <div class="phil-cards">
+      <div class="phil-c"><div class="en">Unwavering Consistency</div><div class="ar">جودة مستدامة تضمن ثبات التجربة في كل كوب</div></div>
+      <div class="phil-c"><div class="en">Peak Freshness</div><div class="ar">تحميص مستمر لضمان وصول القهوة بكامل إيحاءاتها</div></div>
+      <div class="phil-c"><div class="en">Supply & Support</div><div class="ar">توريد موثوق ودعم فني متكامل لشركائنا</div></div>
+    </div>
+    <div class="phil-pills">
+      <span class="pill">نفس السعر لأي كمية</span>
+      <span class="pill">توريد مرن حسب الحاجة</span>
+      <span class="pill">تجهيز خلال 3 أيام عمل</span>
+      <span class="pill">توصيل 24 ساعة – جدة ومكة</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div style="text-align:center;margin-bottom:44px">
+      <span class="sec-label" style="color:var(--text-muted)">تواصل معنا</span>
+      <h2 class="sec-title">نحن لا نقدم قهوة فقط، بل <em>ندير تجربة ضيافة متكاملة</em></h2>
+      <div class="divider c"></div>
+    </div>
+    <p class="ct-intro">يسعدنا إعداد <strong>عرض تشغيل مخصص</strong> لحملتكم أو مشروعكم خلال وقت قصير.<br>تواصلوا معنا لمعرفة المزيد عن خدماتنا وباقاتنا.</p>
+    <div class="ct-grid">
+      <div class="ct-card">
+        <div class="ico">📞</div>
+        <div class="role">المدير العام</div>
+        <div class="val"><a href="tel:+966544133380">0544133380</a></div>
+      </div>
+      <div class="ct-card">
+        <div class="ico">📱</div>
+        <div class="role">مدير التشغيل</div>
+        <div class="val"><a href="tel:+966560771562">0560771562</a></div>
+      </div>
+      <div class="ct-card">
+        <div class="ico">✉️</div>
+        <div class="role">البريد الإلكتروني</div>
+        <div class="val"><a href="mailto:info@morneevo.com">info@morneevo.com</a></div>
+      </div>
+      <div class="ct-card">
+        <div class="ico">💬</div>
+        <div class="role">واتساب</div>
+        <div class="val"><a href="https://wa.me/966544133380" target="_blank">تواصل عبر واتساب</a></div>
+      </div>
+    </div>
+    <div class="ct-note">
+      <strong>آلية الطلب:</strong> التواصل عبر الواتساب أو الاتصال &nbsp;|&nbsp; <strong>التجهيز:</strong> خلال 3 أيام عمل بعد تأكيد الطلب &nbsp;|&nbsp; <strong>التوصيل:</strong> جدة ومكة خلال 24 ساعة
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-brand">مورنيفو – MORNEEVO</div>
+  <p>Specialty Coffee Crafted for Smart Partnerships</p>
+  <div class="ft-row">
+    <span>السجل التجاري: <b>7053212895</b></span>
+    <span>الرقم الضريبي: <b>3145529467800003</b></span>
+    <span>© 2026 MORNEEVO. جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open'));
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.boxShadow=
+    window.scrollY>40?'0 4px 20px rgba(0,0,0,.3)':'none';
+});
+</script>
+</body>
+</html>
